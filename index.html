@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Shams 💌</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+
+background:
+radial-gradient(circle at center,#fff7ee,#fff,#f3e7d3);
+
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* ================= SCENE ================= */
+
+.scene{
+position:relative;
+width:100%;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* subtle camera feel */
+.scene{
+animation:softShake 8s infinite;
+}
+
+@keyframes softShake{
+0%,100%{transform:translate(0,0);}
+50%{transform:translate(1px,-1px);}
+}
+
+/* ================= ENVELOPE ================= */
+
+.envelope{
+width:260px;
+cursor:pointer;
+z-index:10;
+transition:1.2s cubic-bezier(.22,1,.36,1);
+filter:drop-shadow(0 30px 40px rgba(0,0,0,0.25));
+animation:float 4s ease-in-out infinite;
+}
+
+.envelope img{width:100%;}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+}
+
+/* zoom effect */
+.zoom{
+transform:scale(1.5) rotate(-6deg);
+}
+
+/* ================= FLOWERS ================= */
+
+.flowers{
+position:absolute;
+inset:0;
+overflow:hidden;
+pointer-events:none;
+z-index:5;
+}
+
+.flower{
+position:absolute;
+opacity:0;
+animation:explode 6s ease-out forwards;
+}
+
+.flower img{
+width:100%;
+filter:drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+}
+
+@keyframes explode{
+0%{opacity:0;transform:translate(0,0) scale(0.2);}
+10%{opacity:1;}
+100%{
+opacity:0;
+transform:
+translate(var(--x),var(--y))
+scale(2)
+rotate(720deg);
+}
+}
+
+/* ================= FINAL CARD ================= */
+
+.final{
+position:absolute;
+opacity:0;
+transform:scale(0.75) translateY(50px);
+transition:1.8s cubic-bezier(.22,1,.36,1);
+z-index:20;
+text-align:center;
+}
+
+.final.show{
+opacity:1;
+transform:scale(1) translateY(0);
+}
+
+.card{
+width:360px;
+padding:28px;
+border-radius:25px;
+
+background:
+linear-gradient(180deg,rgba(255,255,255,0.96),rgba(255,245,235,0.95));
+
+box-shadow:0 35px 70px rgba(0,0,0,0.2);
+
+animation:cardFloat 5s ease-in-out infinite;
+}
+
+@keyframes cardFloat{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+.card h2{
+color:#d63384;
+margin-bottom:10px;
+}
+
+.card p{
+margin-top:15px;
+color:#444;
+line-height:2;
+min-height:60px;
+}
+
+.heart{
+font-size:32px;
+margin-top:10px;
+animation:beat 1.2s infinite;
+}
+
+@keyframes beat{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.25);}
+}
+
+/* typing cursor */
+.cursor{
+display:inline-block;
+animation:blink 0.7s infinite;
+}
+
+@keyframes blink{
+50%{opacity:0;}
+}
+
+/* ================= FLASH ================= */
+
+.flash{
+position:absolute;
+inset:0;
+background:white;
+opacity:0;
+z-index:999;
+pointer-events:none;
+}
+
+.flash.active{
+animation:flash 0.6s ease;
+}
+
+@keyframes flash{
+0%{opacity:0;}
+30%{opacity:0.9;}
+100%{opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+<div class="envelope" id="envelope" onclick="openGift()">
+<img src="envelope1.png">
+</div>
+
+<div class="flowers" id="flowers"></div>
+
+<div class="final" id="final">
+
+<div class="card">
+
+<h2>إلى: شهد 💖</h2>
+
+<p id="text"></p>
+<span class="cursor">|</span>
+
+<div class="heart">💗</div>
+
+</div>
+
+</div>
+
+<div class="flash" id="flash"></div>
+
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+<source src="music/song.mp3">
+</audio>
+
+<!-- OPEN SOUND -->
+<audio id="openSound">
+<source src="music/open.mp3">
+</audio>
+
+<script>
+
+const flowerImages = [
+"flower1.png",
+"flower2.png",
+"flower3.png",
+"flower4.png",
+"flower5.png"
+];
+
+function typeText(text,element,i=0){
+
+if(i < text.length){
+element.innerHTML += text.charAt(i);
+setTimeout(()=>typeText(text,element,i+1),45);
+}
+}
+
+function openGift(){
+
+const text = "أحبج شهد… مو مجرد كلمة، هذا إحساس يعيش بيّ كل يوم 🤍";
+
+document.getElementById("music").play();
+document.getElementById("openSound").play();
+
+/* flash */
+document.getElementById("flash").classList.add("active");
+
+/* envelope zoom */
+const env = document.getElementById("envelope");
+env.classList.add("zoom");
+
+setTimeout(()=>{
+env.style.opacity="0";
+},700);
+
+/* flowers explosion */
+
+const flowers = document.getElementById("flowers");
+
+const cx = window.innerWidth/2;
+const cy = window.innerHeight/2;
+
+for(let i=0;i<220;i++){
+
+let f = document.createElement("div");
+f.className="flower";
+
+const angle = Math.random()*Math.PI*2;
+const dist = 250 + Math.random()*900;
+
+const x = Math.cos(angle)*dist;
+const y = Math.sin(angle)*dist;
+
+f.style.left = cx+"px";
+f.style.top = cy+"px";
+
+f.style.setProperty("--x",x+"px");
+f.style.setProperty("--y",y+"px");
+
+let img = flowerImages[Math.floor(Math.random()*flowerImages.length)];
+f.innerHTML = `<img src="${img}">`;
+
+flowers.appendChild(f);
+
+setTimeout(()=>f.remove(),9000);
+
+}
+
+/* show final */
+setTimeout(()=>{
+
+document.getElementById("final").classList.add("show");
+
+typeText(text,document.getElementById("text"));
+
+},2200);
+
+}
+
+</script>
+
+</body>
+</html>
